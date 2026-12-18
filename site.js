@@ -54,3 +54,13 @@
     else if (!e.isIntersecting && v.classList.contains("play")) { v.classList.remove("play"); clearInterval(v._loop); v.classList.remove("client"); } }), { threshold: .35 });
   document.querySelectorAll("[data-play]").forEach(v => io.observe(v));
 })();
+
+(() => {
+  // phones: the menu button opens a glass sheet with the links
+  (() => { const b = document.querySelector(".mbtn"); if (!b) return; const root = document.documentElement;
+    const set = o => { root.classList.toggle("menu-open", o); b.setAttribute("aria-expanded", o); };
+    b.addEventListener("click", () => set(!root.classList.contains("menu-open")));
+    document.querySelectorAll(".msheet a").forEach(a => a.addEventListener("click", () => set(false)));
+    addEventListener("keydown", e => { if (e.key === "Escape") set(false); });
+    let y0 = 0; addEventListener("scroll", () => { if (!root.classList.contains("menu-open")) { y0 = scrollY; return; } if (Math.abs(scrollY - y0) > 60) set(false); }, { passive: true }); })();
+})();

@@ -16,7 +16,8 @@ def nav(active):
         return f'<a href="{href}"{" class=\"on\"" if key == active else ""}>{text}</a>'
     return (f'<nav><a class="word" href="index.html">hamkke</a>'
             f'<div class="links"><span class="bub" id="bub"></span>{a("product.html", "Product", "product")}{a("who.html", "Who it&#39;s for", "who")}{a("pricing.html", "Pricing", "pricing")}</div>'
-            f'<div class="right"><a class="signin" href="{SIGNIN}">Sign in</a><a class="btn btn-white" href="demo.html">Book a demo</a></div></nav>')
+            f'<div class="right"><a class="signin" href="{SIGNIN}">Sign in</a><a class="btn btn-white" href="demo.html">Book a demo</a><button class="mbtn" aria-label="Menu" aria-expanded="false"><i></i><i></i></button></div></nav>'
+            f'<div class="msheet"><a href="product.html">Product</a><a href="who.html">Who it&#39;s for</a><a href="pricing.html">Pricing</a><a class="small" href="{SIGNIN}">Sign in</a></div>')
 
 
 FOOTER = f'''<footer><div class="fglass">

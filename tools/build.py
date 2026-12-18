@@ -77,6 +77,7 @@ def head_tags(page, faqs):
         f'<link rel="canonical" href="{url}">',
         f'<link rel="alternate" hreflang="en-KE" href="{url}"><link rel="alternate" hreflang="x-default" href="{url}">',
         '<meta name="theme-color" content="#E0102B">',
+        '<link rel="icon" href="/favicon.ico" sizes="48x48">',
         '<meta property="og:type" content="website"><meta property="og:site_name" content="Hamkke"><meta property="og:locale" content="en_KE">',
         f'<meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{url}">',
         f'<meta property="og:image" content="{SITE}/og-image.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Hamkke: Every campaign, run together.">',
@@ -103,7 +104,7 @@ def main():
             s = s.replace(f'href="{asset}"', f'href="/{asset}"').replace(f'src="{asset}"', f'src="/{asset}"')
         s = s.replace('<meta name="viewport" content="width=device-width, initial-scale=1">', '<meta name="viewport" content="width=device-width, initial-scale=1">\n' + head_tags(page, faqs), 1)
         open(os.path.join(ROOT, page), "w").write(s)
-    for f in ("site.css", "site.js", "favicon.svg", "favicon-32.png", "apple-touch-icon.png", "icon-512.png", "og-image.jpg"):
+    for f in ("site.css", "site.js", "favicon.svg", "favicon.ico", "favicon-32.png", "apple-touch-icon.png", "icon-512.png", "og-image.jpg"):
         shutil.copy(os.path.join(SUN, f), ROOT)
     for r in refs:
         rel = r.replace("../hero/img/", "")

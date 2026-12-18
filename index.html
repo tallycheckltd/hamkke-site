@@ -9,6 +9,7 @@
 <link rel="canonical" href="https://hamk.ke/">
 <link rel="alternate" hreflang="en-KE" href="https://hamk.ke/"><link rel="alternate" hreflang="x-default" href="https://hamk.ke/">
 <meta name="theme-color" content="#E0102B">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Hamkke"><meta property="og:locale" content="en_KE">
 <meta property="og:title" content="Hamkke · Campaign management software for agencies in Kenya"><meta property="og:description" content="Run every campaign in one place: briefs, client approvals, budgets with VAT and WHT, M-Pesa payouts and reports. Built in Nairobi for agencies."><meta property="og:url" content="https://hamk.ke/">
 <meta property="og:image" content="https://hamk.ke/og-image.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Hamkke: Every campaign, run together.">
@@ -83,7 +84,7 @@
   .cue { position:absolute; bottom:5vh; left:50%; transform:translateX(-50%); opacity:.85; animation:bob 1.8s ease-in-out infinite; }
   @keyframes bob { 50% { transform:translate(-50%,6px); } }
 
-  .glass { background:rgba(255,255,255,.14); border:1px solid rgba(255,255,255,.3); border-radius:24px; backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px); }
+  .glass { background:rgba(255,255,255,.14); border:1px solid rgba(255,255,255,.3); border-radius:24px; backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); }
 
   /* ZOOM-OUT COLLAGE (from Mark's v1): land on one campaign card, scroll to reveal the creatives around it. */
   .zoom { position:relative; height:260vh; }
@@ -271,7 +272,7 @@
   .mh { position:absolute; inset:0; width:100%; height:100%; overflow:visible; will-change:transform; }
   footer { position:relative; margin-top:4vh; }
   .fglass { padding:52px 5vw 0; overflow:hidden; background:linear-gradient(rgba(255,255,255,.09), rgba(255,255,255,.03)); border-top:1px solid rgba(255,255,255,.2);
-            backdrop-filter:blur(18px) saturate(1.3); -webkit-backdrop-filter:blur(18px) saturate(1.3); box-shadow:inset 0 1px 0 rgba(255,255,255,.18); }
+            backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); box-shadow:inset 0 1px 0 rgba(255,255,255,.18); }
   .frow { display:flex; justify-content:space-between; gap:40px; flex-wrap:wrap; padding-bottom:6vh; border-bottom:1px solid rgba(255,255,255,.12); }
   .fbrand p { opacity:.8; margin-top:10px; line-height:1.6; font-size:15px; }
   .fbrand .k { font-family:"Bricolage Grotesque"; color:var(--yellow); font-size:18px; }
@@ -288,6 +289,28 @@
   .reveal.in { opacity:1; transform:none; }
   .label { position:fixed; left:12px; bottom:12px; z-index:30; background:#fff; color:var(--ink); padding:8px 12px; border-radius:10px; font-size:12px; }
   @media (max-width:900px) { .links { display:none; } .steps, .room { grid-template-columns:1fr; } .zgrid { grid-template-columns:repeat(3, 40vw); } }
+
+/* phones: a small menu button and a glass sheet with the links */
+.mbtn { display:none; position:relative; width:42px; height:42px; flex:none; border-radius:50%; border:1px solid rgba(255,255,255,.35); background:rgba(255,255,255,.14); cursor:pointer; -webkit-tap-highlight-color:transparent; }
+.mbtn i { position:absolute; left:13px; right:13px; height:2px; border-radius:2px; background:#fff; transition:transform .3s cubic-bezier(.2,.8,.2,1); }
+.mbtn i:first-child { top:16px; } .mbtn i:last-child { top:23px; }
+.menu-open .mbtn i:first-child { transform:translateY(3.5px) rotate(45deg); } .menu-open .mbtn i:last-child { transform:translateY(-3.5px) rotate(-45deg); }
+.msheet { display:none; position:fixed; top:70px; left:3vw; right:3vw; z-index:19; flex-direction:column; padding:10px; border-radius:24px;
+  background:rgba(40,14,18,.6); border:1px solid rgba(255,255,255,.22); backdrop-filter:blur(20px) saturate(1.4); -webkit-backdrop-filter:blur(20px) saturate(1.4);
+  box-shadow:0 24px 60px rgba(40,10,14,.35); opacity:0; transform:translateY(-10px) scale(.98); transform-origin:top center; pointer-events:none; transition:opacity .25s, transform .3s cubic-bezier(.2,.8,.2,1); }
+.msheet a { color:#fff; text-decoration:none; font-family:"Bricolage Grotesque", sans-serif; font-weight:700; font-size:26px; letter-spacing:-.03em; padding:13px 16px; border-radius:16px; opacity:0; transform:translateY(6px); transition:opacity .3s, transform .3s; }
+.msheet a:active { background:rgba(255,255,255,.12); }
+.msheet a.small { font-family:Inter, sans-serif; font-weight:500; font-size:16px; letter-spacing:0; opacity:0; border-top:1px solid rgba(255,255,255,.15); border-radius:0 0 16px 16px; margin-top:6px; padding-top:16px; }
+.menu-open .msheet { opacity:1; transform:none; pointer-events:auto; }
+.menu-open .msheet a { opacity:1; transform:none; } .menu-open .msheet a.small { opacity:.85; }
+.menu-open .msheet a:nth-child(2) { transition-delay:.04s; } .menu-open .msheet a:nth-child(3) { transition-delay:.08s; } .menu-open .msheet a:nth-child(4) { transition-delay:.12s; }
+@media (max-width:900px) {
+  .mbtn { display:block; } .msheet { display:flex; } .right { gap:8px; }
+  /* lighter on phones: no cloud shadows, softer glass */
+  .cl .in { filter:none !important; } .glass { backdrop-filter:blur(6px) !important; -webkit-backdrop-filter:blur(6px) !important; }
+}
+@media (prefers-reduced-motion:reduce) { .msheet, .msheet a, .mbtn i { transition:none; } }
+
 </style>
 </head>
 <body>
@@ -299,8 +322,9 @@
 <nav>
   <a class="word" href="/">hamkke</a>
   <div class="links"><span class="bub" id="bub"></span><a href="/product">Product</a><a href="/who">Who it's for</a><a href="/pricing">Pricing</a></div>
-  <div class="right"><a class="signin" href="https://staging.hamk.ke/login">Sign in</a><a class="btn btn-white" href="/demo">Book a demo</a></div>
+  <div class="right"><a class="signin" href="https://staging.hamk.ke/login">Sign in</a><a class="btn btn-white" href="/demo">Book a demo</a><button class="mbtn" aria-label="Menu" aria-expanded="false"><i></i><i></i></button></div>
 </nav>
+<div class="msheet" id="msheet"><a href="/product">Product</a><a href="/who">Who it's for</a><a href="/pricing">Pricing</a><a class="small" href="https://staging.hamk.ke/login">Sign in</a></div>
 
 <section class="hero">
   <div>
@@ -467,6 +491,14 @@
 
 <script>
   history.scrollRestoration = "manual";
+
+  // phones: the menu button opens a glass sheet with the links
+  (() => { const b = document.querySelector(".mbtn"); if (!b) return; const root = document.documentElement;
+    const set = o => { root.classList.toggle("menu-open", o); b.setAttribute("aria-expanded", o); };
+    b.addEventListener("click", () => set(!root.classList.contains("menu-open")));
+    document.querySelectorAll(".msheet a").forEach(a => a.addEventListener("click", () => set(false)));
+    addEventListener("keydown", e => { if (e.key === "Escape") set(false); });
+    let y0 = 0; addEventListener("scroll", () => { if (!root.classList.contains("menu-open")) { y0 = scrollY; return; } if (Math.abs(scrollY - y0) > 60) set(false); }, { passive: true }); })();
   // header: one glass bubble that glides under whichever option you hover
   (() => { const wrap = document.querySelector(".links"), bub = document.getElementById("bub");
     wrap.querySelectorAll("a").forEach(a => a.addEventListener("mouseenter", () => {
@@ -497,9 +529,11 @@
   function tint(p) {
     let i = 0; while (i < STOPS.length - 2 && p > STOPS[i + 1][0]) i++;
     const [a, b] = [STOPS[i], STOPS[i + 1]]; const t = clamp((p - a[0]) / (b[0] - a[0]));
-    document.documentElement.style.setProperty("--ct", `rgb(${mix(hex(a[1]), hex(b[1]), t)})`);
-    document.documentElement.style.setProperty("--cs", `rgb(${mix(hex(a[2]), hex(b[2]), t)})`);
+    const ct = `rgb(${mix(hex(a[1]), hex(b[1]), t)})`, cs = `rgb(${mix(hex(a[2]), hex(b[2]), t)})`;
+    if (ct === lastCt && cs === lastCs) return; lastCt = ct; lastCs = cs;
+    cloudsHost.style.setProperty("--ct", ct); cloudsHost.style.setProperty("--cs", cs);
   }
+  let lastCt = "", lastCs = ""; const cloudsHost = $("clouds");
   const stagesEl = $("flow"), track = $("track"), countEl = $("count");
   const phone = matchMedia("(max-width:900px)"), cards = [...track.children], dots = [...$("dots").children];
   // phones: swipe carousel. The centred card is full size; the ones beside it shrink and dim as they move off.
@@ -521,59 +555,75 @@
   document.querySelectorAll(".apv").forEach(b => b.addEventListener("click", () => { b.textContent = "Approved ✓"; b.classList.add("ok"); }));
   const endSec = document.querySelector(".end"), mL = $("mL"), mR = $("mR"), mRing = $("mRing");
   const clamp = v => Math.min(1, Math.max(0, v));
-  let busy = false;
+  let busy = false, G = null;
+  const card = $("mbcard"), mbhead = $("mbhead");
+  const docTop = el => el.getBoundingClientRect().top + scrollY;
+  // everything the scroll needs from the layout, read once here instead of every frame
+  function measure() {
+    const cx = card.offsetLeft + card.offsetWidth / 2, cy = card.offsetTop + card.offsetHeight / 2;
+    G = { max: document.documentElement.scrollHeight - innerHeight, vh: innerHeight, vw: innerWidth,
+      stagesTop: docTop(stagesEl), stagesLen: stagesEl.offsetHeight - innerHeight, trackMax: Math.max(0, track.scrollWidth - innerWidth + innerWidth * .05),
+      chaseTop: docTop(chase), chaseLen: chase.offsetHeight - innerHeight,
+      notes: notes.map(n => ({ n, r: n.dataset.r, dy: n.parentElement.clientHeight / 2 - n.offsetTop - n.offsetHeight / 2 })),
+      mbzTop: docTop(mbz), mbzLen: mbz.offsetHeight - innerHeight,
+      tiles: [...tiles].map(t => ({ t, dx: cx - (t.offsetLeft + t.offsetWidth / 2), dy: cy - (t.offsetTop + t.offsetHeight / 2) })),
+      endTop: docTop(endSec) };
+  }
+  const last = new Map();   // only touch the page when a value actually changes
+  const set = (el, prop, v) => { const k = last.get(el) || {}; if (k[prop] === v) return; k[prop] = v; last.set(el, k); el.style[prop] = v; };
+  const near = (from, len) => scrollY > from - G.vh * 1.2 && scrollY < from + len + G.vh * 1.2;
   function draw() {
-    const max = document.documentElement.scrollHeight - innerHeight;
+    if (!G) measure();
+    const y0 = scrollY, max = G.max;
     if (max <= 0) { busy = false; return; }
-    const p = clamp(scrollY / max);
+    const p = clamp(y0 / max);
     // sky
-    s1.style.opacity = clamp((p - .1) / .25);
-    s2.style.opacity = clamp((p - .4) / .25);
-    s3.style.opacity = clamp((p - .64) / .2);
-    stars.style.opacity = clamp((p - .66) / .2);
-    tint(p);
-    const range = innerHeight * 1.5;
-    cloudEls.forEach(c => { const y = (((c.y / 100) * range - scrollY * c.sp) % range + range) % range - innerHeight * .25;
-      c.el.style.transform = `translate(${c.x}vw, ${y}px)`; });
+    set(s1, "opacity", clamp((p - .1) / .25).toFixed(3));
+    set(s2, "opacity", clamp((p - .4) / .25).toFixed(3));
+    set(s3, "opacity", clamp((p - .64) / .2).toFixed(3));
+    set(stars, "opacity", clamp((p - .66) / .2).toFixed(3));
+    tint(Math.round(p * 50) / 50);
+    const range = G.vh * 1.5;
+    cloudEls.forEach(c => { const y = (((c.y / 100) * range - y0 * c.sp) % range + range) % range - G.vh * .25;
+      c.el.style.transform = `translate3d(${c.x}vw, ${y.toFixed(1)}px, 0)`; });
     // sun: top right → bottom left on a curve (slow at first, then dropping)
     const t = clamp(p / .74);
-    const x = 74 - t * 66;                       // vw
-    const y = 4 + Math.pow(t, 1.7) * 104;        // vh
-    sun.style.transform = `translate(${x}vw, ${y}vh) scale(${1 + t * .4})`;
-    hot.style.opacity = clamp(p / .45);
+    sun.style.transform = `translate3d(${(74 - t * 66).toFixed(2)}vw, ${(4 + Math.pow(t, 1.7) * 104).toFixed(2)}vh, 0) scale(${(1 + t * .4).toFixed(3)})`;
+    set(hot, "opacity", clamp(p / .45).toFixed(3));
     // stages: vertical scroll drives the row sideways
-    const sr = stagesEl.getBoundingClientRect();
-    const sp = clamp(-sr.top / (stagesEl.offsetHeight - innerHeight));
-    if (!phone.matches) {
-      const maxX = Math.max(0, track.scrollWidth - innerWidth + innerWidth * .05);
-      track.style.transform = `translateX(${-sp * maxX}px)`;
-      countEl.textContent = `0${Math.min(6, 1 + Math.floor(sp * 6))} / 06`;
+    if (!phone.matches && near(G.stagesTop, G.stagesLen)) {
+      const sp = clamp((y0 - G.stagesTop) / G.stagesLen);
+      track.style.transform = `translate3d(${(-sp * G.trackMax).toFixed(1)}px, 0, 0)`;
+      const label = `0${Math.min(6, 1 + Math.floor(sp * 6))} / 06`; if (countEl.textContent !== label) countEl.textContent = label;
     }
     // the chase: messages pile up, then fold into one Hamkke card
-    const cr = chase.getBoundingClientRect(), c = clamp(-cr.top / (chase.offsetHeight - innerHeight)), fold = c > .72;
-    notes.forEach((n, i) => { const r = n.dataset.r, show = c > .04 + i * .1;
-      if (fold) { const dy = n.parentElement.clientHeight / 2 - n.offsetTop - n.offsetHeight / 2; n.style.opacity = 0; n.style.transform = `translate(-50%, ${dy}px) scale(.55)`; }
-      else { n.style.opacity = show ? 1 : 0; n.style.transform = `translate(-50%, ${show ? 0 : 28}px) rotate(${r}deg)`; } });
-    hk.classList.toggle("in", fold);
+    if (near(G.chaseTop, G.chaseLen)) {
+      const c = clamp((y0 - G.chaseTop) / G.chaseLen), fold = c > .72;
+      G.notes.forEach(({ n, r, dy }, i) => { const show = c > .04 + i * .1;
+        if (fold) { set(n, "opacity", "0"); set(n, "transform", `translate(-50%, ${dy}px) scale(.55)`); }
+        else { set(n, "opacity", show ? "1" : "0"); set(n, "transform", `translate(-50%, ${show ? 0 : 28}px) rotate(${r}deg)`); } });
+      hk.classList.toggle("in", fold);
+    }
     // media bank: the card shrinks into place and the tiles burst out from behind it
-    const zr = mbz.getBoundingClientRect(), z = clamp(-zr.top / (mbz.offsetHeight - innerHeight)), ez = 1 - Math.pow(1 - clamp(z / .8), 3);
-    const card = $("mbcard"), cx = card.offsetLeft + card.offsetWidth / 2, cy = card.offsetTop + card.offsetHeight / 2;
-    card.style.transform = `scale(${(phone.matches ? 2.6 : 3) - ez * (phone.matches ? 1.6 : 2)})`; card.style.zIndex = 3;
-    tiles.forEach(t => { const dx = cx - (t.offsetLeft + t.offsetWidth / 2), dy = cy - (t.offsetTop + t.offsetHeight / 2);
-      t.style.transform = `translate(${dx * (1 - ez)}px, ${dy * (1 - ez)}px) scale(${.35 + ez * .65})`; t.style.setProperty("--o", ez); });
-    $("mbhead").style.opacity = ez > .7 ? (ez - .7) / .3 : 0;
-    if (!userView) setView(z > .88 ? "client" : "all");
+    if (near(G.mbzTop, G.mbzLen)) {
+      const z = clamp((y0 - G.mbzTop) / G.mbzLen), ez = 1 - Math.pow(1 - clamp(z / .8), 3), k = Math.round(ez * 400) / 400;
+      set(card, "transform", `scale(${((phone.matches ? 2.6 : 3) - k * (phone.matches ? 1.6 : 2)).toFixed(3)})`); card.style.zIndex = 3;
+      G.tiles.forEach(({ t, dx, dy }) => { set(t, "transform", `translate3d(${(dx * (1 - k)).toFixed(1)}px, ${(dy * (1 - k)).toFixed(1)}px, 0) scale(${(.35 + k * .65).toFixed(3)})`); t.style.setProperty("--o", k); });
+      set(mbhead, "opacity", (k > .7 ? (k - .7) / .3 : 0).toFixed(3));
+      if (!userView) setView(z > .88 ? "client" : "all");
+    }
     // the H clicks together as night arrives
-    const r = endSec.getBoundingClientRect();
-    const k = clamp((innerHeight - r.top) / (innerHeight * .75));
-    const gap = (1 - k) * 46;
-    mL.style.transform = `translateX(${-gap}px)`; mR.style.transform = `translateX(${gap}px)`;
-    const ring = clamp((k - .85) / .15); mRing.style.strokeDashoffset = 1 - ring; mRing.setAttribute("opacity", ring > 0 ? 1 : 0);
+    if (y0 > G.endTop - G.vh * 1.5) {
+      const k = clamp((G.vh - (G.endTop - y0)) / (G.vh * .75)), gap = ((1 - k) * 46).toFixed(1);
+      set(mL, "transform", `translateX(${-gap}px)`); set(mR, "transform", `translateX(${gap}px)`);
+      const ring = clamp((k - .85) / .15); mRing.style.strokeDashoffset = 1 - ring; mRing.setAttribute("opacity", ring > 0 ? 1 : 0);
+    }
     busy = false;
   }
   addEventListener("scroll", () => { if (!busy) { busy = true; requestAnimationFrame(draw); } }, { passive: true });
-  addEventListener("resize", draw);
-  addEventListener("load", () => { scrollTo(0, 0); draw(); carousel(); });
+  let rz; addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(() => { last.clear(); measure(); draw(); }, 120); });
+  addEventListener("load", () => { scrollTo(0, 0); measure(); draw(); carousel(); });
+  if (document.fonts) document.fonts.ready.then(() => { measure(); draw(); });
   draw();
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .15 });
   document.querySelectorAll(".reveal").forEach(el => io.observe(el));
