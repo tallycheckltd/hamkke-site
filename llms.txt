@@ -1,0 +1,25 @@
+# Hamkke
+
+> Hamkke is campaign management software for agencies in Kenya. Creative, digital, PR and events agencies and in-house marketing teams run every campaign in one place, from the client's brief to the final report and the last payment. Made in Nairobi by Tallycheck Ltd.
+
+What Hamkke does:
+- Brief to campaign: reads a client's Word or PDF brief and lays out deliverables, dates and budget lines.
+- Work: one board for every campaign, a Today list for each person, nudges when work is late.
+- Client approvals: clients approve work in one secure link, with no password, notes on the work itself and every version kept.
+- Money: budgets the client agrees, bills and receipts per campaign, VAT (16%) and withholding tax worked out, creator and partner payouts on M-Pesa from the agency's own business account.
+- Media bank: drafts, finals and brand files per campaign; clients see approved finals only.
+- Creators: a private creator roster per agency, drafts, post results (connected Instagram or TikTok, or insight screenshots read automatically) and M-Pesa payouts.
+- Results and reports: per-post and per-creator results, reports shared as a link, PowerPoint or PDF.
+- Assistant: answers questions from the agency's own campaigns and acts only with the user's OK.
+- Clients, partners and creators join free. Pricing for agencies is coming soon; book a demo.
+
+## Pages
+- [Product](https://hamk.ke/product): everything inside Hamkke
+- [Software for creative agencies in Kenya](https://hamk.ke/creative-agency-software-kenya)
+- [Creator and influencer campaign management](https://hamk.ke/influencer-campaign-management)
+- [Client approval software](https://hamk.ke/client-approval-software)
+- [Hamkke vs ClickUp, Monday, Asana and WhatsApp](https://hamk.ke/compare)
+- [Who it's for](https://hamk.ke/who)
+- [Pricing](https://hamk.ke/pricing)
+- [Book a demo](https://hamk.ke/demo)
+- [Privacy Policy](https://hamk.ke/privacy) and [Terms of Service](https://hamk.ke/terms)
