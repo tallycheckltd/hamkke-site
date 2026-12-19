@@ -35,5 +35,5 @@ Then a pull request to `main`. Merging publishes it.
 
 ## Links into the app
 
-"Sign in" points at the app's sign-in page. While the agencies on Hamkke are still on staging it's
-`https://staging.hamk.ke/login`; at go-live it becomes `https://app.hamk.ke/login`.
+"Sign in" points at the live app's sign-in page, `https://app.hamk.ke/login`. Staging (`staging.hamk.ke`) is a test
+site and is never linked from here.

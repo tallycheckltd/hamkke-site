@@ -2,7 +2,7 @@
 import os
 
 OUT = os.path.expanduser("~/Hamkke-Workspace/reports/website-brainstorm/mockups/sunset")
-SIGNIN = "https://staging.hamk.ke/login"   # switch to https://app.hamk.ke/login when the live server is up
+SIGNIN = "https://app.hamk.ke/login"  # the live app (staging is a test site, never linked)
 UPDATED = "18 December 2026"
 P = "../hero/img/product/"
 Y = "../hero/img/yawnk/"
