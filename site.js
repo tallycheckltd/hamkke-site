@@ -2,7 +2,11 @@
 (() => {
   const $ = id => document.getElementById(id);
   // clouds: a flat rounded base plus puffs, drifting slowly; a little parallax on scroll
-  const CL = [{ x: 4, y: 18, w: 300, sp: .08 }, { x: 64, y: 34, w: 220, sp: .14 }, { x: 30, y: 64, w: 360, sp: .05 }, { x: 80, y: 78, w: 180, sp: .18 }, { x: 12, y: 92, w: 240, sp: .1 }];
+  const small = matchMedia("(max-width:600px)").matches;
+  // Phones: four smaller clouds in two lanes, one speed per lane, so they never overlap (same as the homepage).
+  const CL = small ? [{ x: -10, y: 8, w: 52, sp: .08 }, { x: 57, y: 32, w: 46, sp: .12 }, { x: -6, y: 58, w: 48, sp: .08 }, { x: 59, y: 82, w: 42, sp: .12 }]
+    .map(c => ({ ...c, w: c.w * innerWidth / 100 }))
+    : [{ x: 4, y: 18, w: 300, sp: .08 }, { x: 64, y: 34, w: 220, sp: .14 }, { x: 30, y: 64, w: 360, sp: .05 }, { x: 80, y: 78, w: 180, sp: .18 }, { x: 12, y: 92, w: 240, sp: .1 }];
   const SHAPES = [[[.08, .42, .34], [.26, .18, .46], [.5, .06, .5], [.72, .24, .38], [.86, .44, .26]], [[.1, .36, .4], [.34, .1, .52], [.62, .22, .42], [.86, .4, .3]], [[.12, .4, .3], [.3, .26, .38], [.5, .12, .44], [.68, .3, .34], [.84, .46, .22]]];
   const host = $("clouds"); const els = [];
   CL.forEach((c, n) => {
@@ -14,7 +18,7 @@
   const place = () => { const range = innerHeight * 1.5; els.forEach(c => { const y = (((c.y / 100) * range - scrollY * c.sp) % range + range) % range - innerHeight * .25; c.el.style.transform = `translate(${c.x}vw, ${y}px)`; }); };
   let busy = false; addEventListener("scroll", () => { if (!busy) { busy = true; requestAnimationFrame(() => { place(); busy = false; }); } }, { passive: true }); place();
   // stars
-  const st = $("stars"); for (let i = 0; i < 80; i++) { const b = document.createElement("b"); const z = Math.random() < .12 ? 3 : Math.random() < .5 ? 2 : 1.3;
+  const st = $("stars"); for (let i = 0; i < (small ? 35 : 80); i++) { const b = document.createElement("b"); const z = Math.random() < .12 ? 3 : Math.random() < .5 ? 2 : 1.3;
     Object.assign(b.style, { left: Math.random() * 100 + "%", top: Math.random() * 100 + "%", width: z + "px", height: z + "px" }); b.style.setProperty("--t", (2.5 + Math.random() * 4) + "s"); b.style.setProperty("--dl", (-Math.random() * 5) + "s"); st.appendChild(b); }
   // header bubble
   const wrap = document.querySelector(".links"), bub = $("bub");
