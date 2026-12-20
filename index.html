@@ -47,7 +47,8 @@
       radial-gradient(1px 1px at 35% 35%,#fff 50%,transparent 51%), radial-gradient(1px 1px at 93% 8%,#fff 50%,transparent 51%); }
   /* CLOUDS: puffy, softly shaded, tinted by the time of day (--ct top, --cs shade). Parallax by depth. */
   :root { --ct:#FFF8F0; --cs:#FFC9B0; }
-  .stars b { position:absolute; border-radius:50%; background:#fff; box-shadow:0 0 6px rgba(255,255,255,.8); animation:tw var(--t) ease-in-out infinite; animation-delay:var(--dl); }
+  .stars b { position:absolute; border-radius:50%; background:#fff; box-shadow:0 0 6px rgba(255,255,255,.8); animation:tw var(--t) ease-in-out infinite; animation-delay:var(--dl); animation-play-state:paused; }
+  .stars.on b { animation-play-state:running; } /* twinkle only once it's night, not all day behind the sky */
   @keyframes tw { 50% { opacity:.25; transform:scale(.6); } }
   #clouds { position:fixed; inset:0; z-index:-1; pointer-events:none; overflow:hidden; }
   .cl { position:absolute; left:0; top:0; will-change:transform; }
@@ -308,6 +309,7 @@
   .mbtn { display:block; } .msheet { display:flex; } .right { gap:8px; }
   /* lighter on phones: no cloud shadows, softer glass */
   .cl .in { filter:none !important; } .glass { backdrop-filter:blur(6px) !important; -webkit-backdrop-filter:blur(6px) !important; }
+  nav { backdrop-filter:blur(12px) saturate(1.3); -webkit-backdrop-filter:blur(12px) saturate(1.3); }
 }
 @media (prefers-reduced-motion:reduce) { .msheet, .msheet a, .mbtn i { transition:none; } }
 
@@ -507,7 +509,8 @@
   const $ = id => document.getElementById(id);
   const s1 = $("s1"), s2 = $("s2"), s3 = $("s3"), sun = $("sun"), hot = $("hot"), stars = $("stars");
   // stars: ~90 dots, a few bigger ones, each twinkling at its own pace
-  for (let i = 0; i < 90; i++) { const b = document.createElement("b"); const z = Math.random() < .12 ? 3 : Math.random() < .5 ? 2 : 1.3;
+  const small = matchMedia("(max-width:600px)").matches;
+  for (let i = 0; i < (small ? 40 : 90); i++) { const b = document.createElement("b"); const z = Math.random() < .12 ? 3 : Math.random() < .5 ? 2 : 1.3;
     Object.assign(b.style, { left: Math.random() * 100 + "%", top: Math.random() * 100 + "%", width: z + "px", height: z + "px" });
     b.style.setProperty("--t", (2.5 + Math.random() * 4) + "s"); b.style.setProperty("--dl", (-Math.random() * 5) + "s"); $("stars").appendChild(b); }
   // build the clouds: a flat rounded base plus overlapping puffs
@@ -516,7 +519,10 @@
   const SHAPES = [[[.08,.42,.34],[.26,.18,.46],[.5,.06,.5],[.72,.24,.38],[.86,.44,.26]],
                   [[.1,.36,.4],[.34,.1,.52],[.62,.22,.42],[.86,.4,.3]],
                   [[.12,.4,.3],[.3,.26,.38],[.5,.12,.44],[.68,.3,.34],[.84,.46,.22]]];
-  const cloudEls = CL.map((c, n) => {
+  // Phones: four smaller clouds in two lanes (left, right). Each lane moves at one speed, so clouds never run into
+  // each other, and the lanes never touch. Widths are a share of the screen (vw), not desktop pixels.
+  const PHONE = [{x:-10,y:6,w:52,sp:.12,o:1},{x:57,y:30,w:46,sp:.18,o:.95},{x:-6,y:56,w:48,sp:.12,o:.9},{x:59,y:80,w:42,sp:.18,o:.95}];
+  const cloudEls = (small ? PHONE.map(c => ({ ...c, w: c.w * innerWidth / 100 })) : CL).map((c, n) => {
     const el = document.createElement("div"); el.className = "cl";
     const h = c.w * .5; el.style.width = c.w + "px"; el.style.height = h + "px"; el.style.opacity = c.o * .9;
     const inn = document.createElement("div"); inn.className = "in"; inn.style.setProperty("--d", (40 + n * 9) + "s"); inn.style.setProperty("--dx", (n % 2 ? -1 : 1) * (30 + n * 8) + "px");
@@ -582,6 +588,7 @@
     set(s2, "opacity", clamp((p - .4) / .25).toFixed(3));
     set(s3, "opacity", clamp((p - .64) / .2).toFixed(3));
     set(stars, "opacity", clamp((p - .66) / .2).toFixed(3));
+    stars.classList.toggle("on", p > .64);
     tint(Math.round(p * 50) / 50);
     const range = G.vh * 1.5;
     cloudEls.forEach(c => { const y = (((c.y / 100) * range - y0 * c.sp) % range + range) % range - G.vh * .25;
